@@ -250,6 +250,15 @@ export default function FlavorShowcase({
           }}
           className="relative flex h-[100dvh] min-h-[100dvh] w-full touch-pan-y flex-col justify-start overflow-hidden px-4 py-4 shadow-[0_24px_70px_-20px_rgba(13,74,43,0.16)] transition-colors duration-700 sm:h-auto sm:min-h-screen sm:justify-between sm:px-12 sm:py-10 lg:px-16"
         >
+          {/* Mobile-only deeper flavour-tinted gradient toward the bottom details area */}
+          <div
+            className="pointer-events-none absolute inset-0 z-[1] transition-all duration-700 sm:hidden"
+            aria-hidden="true"
+            style={{
+              background: `linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 32%, ${flavor.theme.accentHex}33 65%, ${flavor.theme.accentHex}66 100%)`,
+            }}
+          />
+
           {/* Layer 1: Giant Background Watermark (Slow Parallax + Blur) */}
           <div
             className="pointer-events-none absolute inset-x-0 top-14 select-none text-center sm:top-12"
@@ -382,7 +391,7 @@ export default function FlavorShowcase({
                 </motion.div>
               </AnimatePresence>
 
-              {/* Mobile-Only Sliding Product Bar with Separated Arrows & Gradient Edges */}
+              {/* Mobile-Only Product Bar with Separated Arrows (No Slider Effect) */}
               <div className="pointer-events-none mt-3.5 flex flex-col items-center gap-1.5 sm:hidden">
                 <div className="pointer-events-auto flex items-center gap-2">
                   <button
@@ -393,51 +402,28 @@ export default function FlavorShowcase({
                     <ChevronLeft className="h-4 w-4" />
                   </button>
 
-                  <div className="relative flex max-w-[238px] items-center overflow-hidden rounded-full bg-white/92 p-1.5 shadow-md ring-1 ring-black/5 backdrop-blur-md">
-                    {/* Left & right soft gradient fade edges */}
-                    <div
-                      className="pointer-events-none absolute inset-y-0 left-0 z-10 w-4 rounded-l-full"
-                      style={{
-                        background:
-                          'linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%)',
-                      }}
-                    />
-                    <div
-                      className="pointer-events-none absolute inset-y-0 right-0 z-10 w-4 rounded-r-full"
-                      style={{
-                        background:
-                          'linear-gradient(270deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%)',
-                      }}
-                    />
-
-                    <div className="flex items-center gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                      {flavors.map((item, idx) => {
-                        const isActive = idx === activeIndex;
-                        return (
-                          <button
-                            key={item.id}
-                            onClick={() => handlePickDot(idx)}
-                            title={item.name}
-                            className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full p-1 cursor-pointer"
-                          >
-                            {isActive && (
-                              <motion.span
-                                layoutId="mobileActiveSwatch"
-                                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                                className="absolute inset-0 rounded-full bg-[#0D4A2B]/12 ring-2 ring-[#0D4A2B]"
-                              />
-                            )}
-                            <img
-                              src={item.fruitPieces[0]}
-                              alt={item.shortName}
-                              className={`relative z-10 h-6 w-6 object-contain transition-opacity ${
-                                isActive ? 'opacity-100 scale-105' : 'opacity-70'
-                              }`}
-                            />
-                          </button>
-                        );
-                      })}
-                    </div>
+                  <div className="flex items-center gap-1 rounded-full bg-white/92 p-1.5 shadow-md ring-1 ring-black/5 backdrop-blur-md">
+                    {flavors.map((item, idx) => {
+                      const isActive = idx === activeIndex;
+                      return (
+                        <button
+                          key={item.id}
+                          onClick={() => handlePickDot(idx)}
+                          title={item.name}
+                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full p-1 transition cursor-pointer ${
+                            isActive
+                              ? 'bg-[#0D4A2B]/12 ring-2 ring-[#0D4A2B]'
+                              : 'opacity-70 hover:opacity-100'
+                          }`}
+                        >
+                          <img
+                            src={item.fruitPieces[0]}
+                            alt={item.shortName}
+                            className="h-6 w-6 object-contain"
+                          />
+                        </button>
+                      );
+                    })}
                   </div>
 
                   <button
@@ -448,7 +434,7 @@ export default function FlavorShowcase({
                     <ChevronRight className="h-4 w-4" />
                   </button>
                 </div>
-                <span className="text-[10px] font-bold tracking-wide text-[#0D4A2B]/55">
+                <span className="text-[10px] font-bold tracking-wide text-[#0D4A2B]/70">
                   Swipe left or right to switch
                 </span>
               </div>
@@ -530,7 +516,7 @@ export default function FlavorShowcase({
             </div>
           </div>
 
-          {/* Desktop Bottom Center Control: Separated Arrows + Sliding Gradient Swatch Bar */}
+          {/* Desktop Bottom Center Control: Separated Arrows + Static Swatch Bar */}
           <div className="pointer-events-none relative z-20 mt-4 hidden flex-col items-center justify-center sm:flex">
             <div className="pointer-events-auto flex items-center gap-2.5">
               <button
@@ -541,50 +527,28 @@ export default function FlavorShowcase({
                 <ChevronLeft className="h-4 w-4" />
               </button>
 
-              <div className="relative flex items-center overflow-hidden rounded-full bg-white/92 p-1.5 shadow-md ring-1 ring-black/5 backdrop-blur-md">
-                <div
-                  className="pointer-events-none absolute inset-y-0 left-0 z-10 w-4 rounded-l-full"
-                  style={{
-                    background:
-                      'linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%)',
-                  }}
-                />
-                <div
-                  className="pointer-events-none absolute inset-y-0 right-0 z-10 w-4 rounded-r-full"
-                  style={{
-                    background:
-                      'linear-gradient(270deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%)',
-                  }}
-                />
-
-                <div className="flex items-center gap-1.5 px-1">
-                  {flavors.map((item, idx) => {
-                    const isActive = idx === activeIndex;
-                    return (
-                      <button
-                        key={item.id}
-                        onClick={() => handlePickDot(idx)}
-                        title={item.name}
-                        className="relative flex h-9 w-9 items-center justify-center rounded-full p-1 cursor-pointer"
-                      >
-                        {isActive && (
-                          <motion.span
-                            layoutId="desktopActiveSwatch"
-                            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                            className="absolute inset-0 rounded-full bg-[#0D4A2B]/12 ring-2 ring-[#0D4A2B]"
-                          />
-                        )}
-                        <img
-                          src={item.fruitPieces[0]}
-                          alt={item.shortName}
-                          className={`relative z-10 h-6 w-6 object-contain transition-opacity ${
-                            isActive ? 'opacity-100 scale-105' : 'opacity-70 hover:opacity-100'
-                          }`}
-                        />
-                      </button>
-                    );
-                  })}
-                </div>
+              <div className="flex items-center gap-1.5 rounded-full bg-white/92 p-1.5 shadow-md ring-1 ring-black/5 backdrop-blur-md">
+                {flavors.map((item, idx) => {
+                  const isActive = idx === activeIndex;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => handlePickDot(idx)}
+                      title={item.name}
+                      className={`flex h-9 w-9 items-center justify-center rounded-full p-1 transition cursor-pointer ${
+                        isActive
+                          ? 'bg-[#0D4A2B]/12 ring-2 ring-[#0D4A2B]'
+                          : 'opacity-70 hover:opacity-100 hover:bg-[#FAF7EE]'
+                      }`}
+                    >
+                      <img
+                        src={item.fruitPieces[0]}
+                        alt={item.shortName}
+                        className="h-6 w-6 object-contain"
+                      />
+                    </button>
+                  );
+                })}
               </div>
 
               <button

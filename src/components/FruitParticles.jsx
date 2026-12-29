@@ -166,6 +166,8 @@ export default function FruitParticles({
 
   const isSwitching = switchCount > 0;
 
+  const isMobile = stageSize.width < 640;
+
   return (
     <div
       ref={containerRef}
@@ -203,14 +205,15 @@ export default function FruitParticles({
               if (!src) return null;
 
               const isLeaf = slot.pieceIdx === 3;
+              const renderSize = isMobile ? Math.round(slot.size * 0.54) : slot.size;
 
               // Vector into the center package (used when clicking a fruit)
               const dxToPkg =
                 stageSize.width * 0.5 -
-                ((slot.xPct / 100) * stageSize.width + slot.size / 2);
+                ((slot.xPct / 100) * stageSize.width + renderSize / 2);
               const dyToPkg =
-                stageSize.height * 0.48 -
-                ((slot.yPct / 100) * stageSize.height + slot.size / 2);
+                stageSize.height * (isMobile ? 0.36 : 0.48) -
+                ((slot.yPct / 100) * stageSize.height + renderSize / 2);
 
               // Outward vector out of the section (used when clicking a leaf)
               const vx = slot.xPct - 50;
@@ -230,8 +233,8 @@ export default function FruitParticles({
                   style={{
                     left: `${slot.xPct}%`,
                     top: `${slot.yPct}%`,
-                    width: slot.size,
-                    height: slot.size,
+                    width: renderSize,
+                    height: renderSize,
                   }}
                   className="pointer-events-auto absolute cursor-pointer rounded-full bg-transparent p-0 focus:outline-none will-change-transform"
                   initial={

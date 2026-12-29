@@ -19,17 +19,17 @@ export default function Footer({
   };
 
   return (
-    <footer className="mx-auto mt-16 max-w-[1440px] px-5 pb-6 sm:px-10 lg:px-14">
+    <footer className="mx-auto mt-10 max-w-[1440px] px-4 pb-5 sm:mt-16 sm:px-10 sm:pb-6 lg:px-14">
       {/* Dark Forest Green Rounded Newsletter + Footer Container */}
-      <div className="overflow-hidden rounded-[32px] bg-[#0D4A2B] text-white shadow-[0_24px_60px_-20px_rgba(13,74,43,0.35)] sm:rounded-[38px]">
+      <div className="overflow-hidden rounded-[26px] bg-[#0D4A2B] text-white shadow-[0_24px_60px_-20px_rgba(13,74,43,0.35)] sm:rounded-[38px]">
         {/* Top Newsletter Band */}
-        <div className="flex flex-col items-start justify-between gap-6 border-b border-white/12 px-6 py-8 sm:px-10 lg:flex-row lg:items-center lg:py-9">
+        <div className="flex flex-col items-start justify-between gap-4 border-b border-white/12 px-5 py-6 sm:gap-6 sm:px-10 sm:py-8 lg:flex-row lg:items-center lg:py-9">
           <div>
-            <h2 className="font-display text-2xl font-black tracking-tight sm:text-3xl">
+            <h2 className="font-display text-xl font-black tracking-tight sm:text-3xl">
               Get 10% off your first box.
             </h2>
-            <p className="mt-1.5 text-xs font-medium text-white/75 sm:text-sm">
-              New seasonal fruit drops, combo deals, and family snack ideas — no spam.
+            <p className="mt-1 text-[11px] font-medium text-white/75 sm:mt-1.5 sm:text-sm">
+              Seasonal fruit drops & combo deals — no spam.
             </p>
           </div>
 

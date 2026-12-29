@@ -42,17 +42,17 @@ export default function HeroSection({
         />
 
         {/* ROUNDED HEADER BAR INSIDE TOP OF HERO CARD (Logo + Nav + Cart inside) */}
-        <div className="relative z-20 px-4 pt-4 sm:px-8 sm:pt-6">
-          <header className="flex w-full flex-wrap items-center justify-between gap-3 rounded-full border border-white/80 bg-white/88 px-4 py-2.5 shadow-[0_10px_32px_rgba(13,74,43,0.08)] backdrop-blur-md sm:px-6">
+        <div className="relative z-20 px-3 pt-3 sm:px-8 sm:pt-6">
+          <header className="flex w-full flex-wrap items-center justify-between gap-2 rounded-[24px] border border-white/80 bg-white/88 px-3 py-2 shadow-[0_10px_32px_rgba(13,74,43,0.08)] backdrop-blur-md sm:gap-3 sm:rounded-full sm:px-6 sm:py-2.5">
             {/* Left: Brand Logo inside header */}
             <button
               onClick={onNavigateHome}
-              className="flex items-center gap-2.5 text-left cursor-pointer"
+              className="flex items-center gap-2 text-left sm:gap-2.5 cursor-pointer"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0D4A2B] text-white shadow-xs">
-                <Leaf className="h-4 w-4" />
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0D4A2B] text-white shadow-xs sm:h-9 sm:w-9">
+                <Leaf className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </span>
-              <span className="font-display text-lg font-extrabold tracking-tight text-[#0D4A2B] sm:text-xl">
+              <span className="font-display text-base font-extrabold tracking-tight text-[#0D4A2B] sm:text-xl">
                 frost farms<span className="text-[#16A34A]">.</span>
               </span>
             </button>
@@ -60,42 +60,42 @@ export default function HeroSection({
             {/* Center: Navigation Links */}
             <nav
               aria-label="Primary navigation"
-              className="order-3 flex w-full items-center justify-center gap-1 pt-1 sm:order-2 sm:w-auto sm:pt-0"
+              className="order-3 flex w-full items-center justify-center gap-1 pt-0.5 sm:order-2 sm:w-auto sm:pt-0"
             >
               <button
                 onClick={onNavigateHome}
-                className="rounded-full bg-[#0D4A2B] px-4 py-1.5 text-xs font-bold text-white transition sm:text-sm cursor-pointer"
+                className="rounded-full bg-[#0D4A2B] px-2.5 py-1 text-[11px] font-bold text-white transition sm:px-4 sm:py-1.5 sm:text-sm cursor-pointer"
               >
                 Home
               </button>
               <button
                 onClick={onScrollToProducts}
-                className="rounded-full px-4 py-1.5 text-xs font-semibold text-[#133A23] transition hover:bg-[#EFF5E7] sm:text-sm cursor-pointer"
+                className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#133A23] transition hover:bg-[#EFF5E7] sm:px-4 sm:py-1.5 sm:text-sm cursor-pointer"
               >
                 All Products
               </button>
               <button
                 onClick={onNavigateCombos}
-                className="rounded-full px-4 py-1.5 text-xs font-semibold text-[#133A23] transition hover:bg-[#EFF5E7] sm:text-sm cursor-pointer"
+                className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#133A23] transition hover:bg-[#EFF5E7] sm:px-4 sm:py-1.5 sm:text-sm cursor-pointer"
               >
                 Combos
               </button>
               <button
                 onClick={onNavigateOffers}
-                className="rounded-full px-4 py-1.5 text-xs font-semibold text-[#133A23] transition hover:bg-[#FEF3C7] sm:text-sm cursor-pointer"
+                className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#133A23] transition hover:bg-[#FEF3C7] sm:px-4 sm:py-1.5 sm:text-sm cursor-pointer"
               >
                 Offers
               </button>
             </nav>
 
             {/* Right: Search, Account & Cart inside header */}
-            <div className="order-2 flex items-center gap-2 sm:order-3">
+            <div className="order-2 flex items-center gap-1.5 sm:order-3 sm:gap-2">
               <button
                 onClick={onOpenSearch}
                 aria-label="Search flavours"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FAF7EE] text-[#0D4A2B] ring-1 ring-[#0D4A2B]/10 transition hover:bg-[#EFF5E7] cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FAF7EE] text-[#0D4A2B] ring-1 ring-[#0D4A2B]/10 transition hover:bg-[#EFF5E7] sm:h-9 sm:w-9 cursor-pointer"
               >
-                <Search className="h-4 w-4" />
+                <Search className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </button>
               <button
                 onClick={onNavigateCombos}
@@ -107,11 +107,11 @@ export default function HeroSection({
               <button
                 onClick={onOpenCart}
                 aria-label="Open cart"
-                className="relative flex h-9 items-center gap-2 rounded-full bg-[#0D4A2B] px-4 text-xs font-bold text-white shadow-sm transition hover:bg-[#093820] cursor-pointer"
+                className="relative flex h-8 items-center gap-1.5 rounded-full bg-[#0D4A2B] px-3 text-[11px] font-bold text-white shadow-sm transition hover:bg-[#093820] sm:h-9 sm:gap-2 sm:px-4 sm:text-xs cursor-pointer"
               >
-                <ShoppingBag className="h-4 w-4" />
-                <span>Cart</span>
-                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FACC15] px-1 text-[11px] font-black text-[#0D4A2B]">
+                <ShoppingBag className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                <span className="hidden sm:inline">Cart</span>
+                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#FACC15] px-1 text-[10px] font-black text-[#0D4A2B] sm:h-5 sm:min-w-5 sm:text-[11px]">
                   {cartCount}
                 </span>
               </button>
@@ -120,16 +120,16 @@ export default function HeroSection({
         </div>
 
         {/* HERO BODY */}
-        <div className="relative z-10 flex flex-1 flex-col justify-between px-5 pt-8 pb-8 sm:px-10 sm:pb-10 lg:px-14">
+        <div className="relative z-10 flex flex-1 flex-col justify-between px-4 pt-5 pb-5 sm:px-10 sm:pt-8 sm:pb-10 lg:px-14">
           {/* LEFT PLAIN HERO COPY */}
-          <div className="my-auto py-6 lg:max-w-[46%]">
+          <div className="my-auto py-3 sm:py-6 lg:max-w-[46%]">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-1.5 text-xs font-bold text-[#1E4D31] shadow-2xs ring-1 ring-[#0D4A2B]/8 backdrop-blur-xs"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold text-[#1E4D31] shadow-2xs ring-1 ring-[#0D4A2B]/8 backdrop-blur-xs sm:gap-2 sm:px-4 sm:py-1.5 sm:text-xs"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#16A34A]" />
+              <Sparkles className="h-3 w-3 text-[#16A34A] sm:h-3.5 sm:w-3.5" />
               Healthy snacking, made simple
             </motion.div>
 
@@ -137,7 +137,7 @@ export default function HeroSection({
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.08 }}
-              className="mt-5 font-display text-5xl leading-[1.01] font-black tracking-tight text-[#0D4A2B] sm:text-6xl lg:text-[66px]"
+              className="mt-3 font-display text-[38px] leading-[1.02] font-black tracking-tight text-[#0D4A2B] sm:mt-5 sm:text-6xl lg:text-[66px]"
             >
               Real fruit.
               <span className="block">Real crunch.</span>
@@ -147,9 +147,9 @@ export default function HeroSection({
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.14 }}
-              className="mt-5 max-w-md text-base leading-relaxed font-medium text-[#3D5D49] sm:text-lg"
+              className="mt-3 max-w-xs text-xs leading-relaxed font-medium text-[#3D5D49] sm:mt-5 sm:max-w-md sm:text-lg"
             >
-              Pure freeze-dried fruit chips with zero added sugar, no added oil, and no preservatives — made for happy families.
+              Pure freeze-dried fruit chips with zero added sugar, no oil, and no preservatives.
             </motion.p>
 
             {/* Hero CTAs */}
@@ -157,37 +157,37 @@ export default function HeroSection({
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.22 }}
-              className="mt-7 flex flex-wrap items-center gap-3.5"
+              className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3.5"
             >
               <button
                 onClick={onScrollToProducts}
-                className="group inline-flex items-center gap-3 rounded-full bg-[#0D4A2B] py-3 pr-3 pl-6 text-sm font-bold text-white shadow-[0_14px_30px_-8px_rgba(13,74,43,0.45)] transition hover:bg-[#093820] cursor-pointer"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#0D4A2B] py-2 pr-2 pl-4 text-xs font-bold text-white shadow-[0_14px_30px_-8px_rgba(13,74,43,0.45)] transition hover:bg-[#093820] sm:gap-3 sm:py-3 sm:pr-3 sm:pl-6 sm:text-sm cursor-pointer"
               >
                 Shop now
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0D4A2B] transition-transform group-hover:translate-x-0.5">
-                  <ArrowRight className="h-3.5 w-3.5" />
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#0D4A2B] transition-transform group-hover:translate-x-0.5 sm:h-7 sm:w-7">
+                  <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 </span>
               </button>
 
               <button
                 onClick={onNavigateCombos}
-                className="group inline-flex items-center gap-3 rounded-full bg-white/95 py-3 pr-3 pl-6 text-sm font-bold text-[#0D4A2B] shadow-sm ring-1 ring-[#0D4A2B]/12 transition hover:bg-[#FEF6D8] cursor-pointer"
+                className="group inline-flex items-center gap-2 rounded-full bg-white/95 py-2 pr-2 pl-4 text-xs font-bold text-[#0D4A2B] shadow-sm ring-1 ring-[#0D4A2B]/12 transition hover:bg-[#FEF6D8] sm:gap-3 sm:py-3 sm:pr-3 sm:pl-6 sm:text-sm cursor-pointer"
               >
-                View combo packs
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0D4A2B] text-white transition-transform group-hover:translate-x-0.5">
-                  <ArrowRight className="h-3.5 w-3.5" />
+                Combo packs
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0D4A2B] text-white transition-transform group-hover:translate-x-0.5 sm:h-7 sm:w-7">
+                  <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 </span>
               </button>
             </motion.div>
           </div>
 
           {/* BOTTOM BAR: Purity Pills Left + Scroll Indicator Right */}
-          <div className="flex items-end justify-between gap-4">
+          <div className="flex items-end justify-between gap-2 sm:gap-4">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="flex flex-wrap items-center gap-2.5"
+              className="flex flex-wrap items-center gap-1.5 sm:gap-2.5"
             >
               {[
                 { icon: Apple, label: 'Real fruit' },
@@ -198,9 +198,9 @@ export default function HeroSection({
                 return (
                   <div
                     key={pill.label}
-                    className="inline-flex items-center gap-2 rounded-2xl bg-white/90 px-3.5 py-2 text-xs font-bold text-[#1B432C] shadow-xs ring-1 ring-[#0D4A2B]/8 backdrop-blur-sm"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-white/90 px-2.5 py-1.5 text-[10px] font-bold text-[#1B432C] shadow-xs ring-1 ring-[#0D4A2B]/8 backdrop-blur-sm sm:gap-2 sm:rounded-2xl sm:px-3.5 sm:py-2 sm:text-xs"
                   >
-                    <Icon className="h-3.5 w-3.5 text-[#16A34A]" />
+                    <Icon className="h-3 w-3 text-[#16A34A] sm:h-3.5 sm:w-3.5" />
                     {pill.label}
                   </div>
                 );
@@ -214,9 +214,9 @@ export default function HeroSection({
                   : document.getElementById('flavor-showcase')?.scrollIntoView({ behavior: 'smooth' })
               }
               aria-label="Scroll to package showcase"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/95 text-[#0D4A2B] shadow-lg transition hover:scale-110 cursor-pointer"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/95 text-[#0D4A2B] shadow-lg transition hover:scale-110 sm:h-11 sm:w-11 cursor-pointer"
             >
-              <ChevronDown className="h-5 w-5" />
+              <ChevronDown className="h-4 w-4 sm:h-5 sm:w-5" />
             </button>
           </div>
         </div>

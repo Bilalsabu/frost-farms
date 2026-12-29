@@ -24,31 +24,49 @@ function buildInitialParticles(flavorId) {
   }));
 }
 
+const MOBILE_PARTICLE_POSITIONS = [
+  { xPct: 7, yPct: 10 },
+  { xPct: 24, yPct: 22 },
+  { xPct: 72, yPct: 18 },
+  { xPct: 86, yPct: 9 },
+  { xPct: 10, yPct: 35 },
+  { xPct: 78, yPct: 34 },
+  { xPct: 20, yPct: 43 },
+  { xPct: 82, yPct: 44 },
+  { xPct: 85, yPct: 23 },
+];
+
 /**
  * Picks a random open screen position away from center pouch, text, stats, controls,
  * and existing fruit pieces so each spawned piece lands cleanly somewhere visible.
  */
-function createRandomSpawnedParticle(flavorId, piecePoolSize, existingParticles, seq) {
+function createRandomSpawnedParticle(flavorId, piecePoolSize, existingParticles, seq, isMobile = false) {
   const safePool = Math.max(1, piecePoolSize);
-  let xPct = 22;
-  let yPct = 18;
+  let xPct = isMobile ? 14 : 22;
+  let yPct = isMobile ? 22 : 18;
 
   for (let attempt = 0; attempt < 36; attempt++) {
-    const cx = 6 + Math.random() * 82; // 6% .. 88%
-    const cy = 8 + Math.random() * 75; // 8% .. 83%
+    const cx = isMobile ? 5 + Math.random() * 86 : 6 + Math.random() * 82;
+    const cy = isMobile ? 8 + Math.random() * 35 : 8 + Math.random() * 75;
 
-    const inCenterPouch = cx > 36 && cx < 61 && cy > 22 && cy < 70;
-    const inLeftCopy = cx > 4 && cx < 30 && cy > 26 && cy < 72;
-    const inRightStats = cx > 65 && cx < 92 && cy > 30 && cy < 68;
-    const inBottomBar = cx > 24 && cx < 74 && cy > 79;
-    const inTopPills = (cx < 20 || cx > 78) && cy < 13;
+    if (isMobile) {
+      // Strictly keep around the package (left/right edges in upper half, above details)
+      const inCenterPouch = cx > 28 && cx < 68 && cy > 12;
+      if (inCenterPouch) continue;
+    } else {
+      const inCenterPouch = cx > 36 && cx < 61 && cy > 22 && cy < 70;
+      const inLeftCopy = cx > 4 && cx < 30 && cy > 26 && cy < 72;
+      const inRightStats = cx > 65 && cx < 92 && cy > 30 && cy < 68;
+      const inBottomBar = cx > 24 && cx < 74 && cy > 79;
+      const inTopPills = (cx < 20 || cx > 78) && cy < 13;
 
-    if (inCenterPouch || inLeftCopy || inRightStats || inBottomBar || inTopPills) {
-      continue;
+      if (inCenterPouch || inLeftCopy || inRightStats || inBottomBar || inTopPills) {
+        continue;
+      }
     }
 
     const tooClose = existingParticles.some(
-      (p) => Math.hypot(p.xPct - cx, p.yPct - cy) < 12
+      (p) => Math.hypot(p.xPct - cx, p.yPct - cy) < (isMobile ? 10 : 12)
     );
     if (!tooClose || attempt === 35) {
       xPct = cx;
@@ -156,7 +174,8 @@ export default function FruitParticles({
           clickFlavor,
           fruitPieces.length,
           prev,
-          spawnSeqRef.current
+          spawnSeqRef.current,
+          stageSize.width < 640
         ),
       ]);
     }, 260);
@@ -200,24 +219,36 @@ export default function FruitParticles({
         >
           {/* Inner AnimatePresence: leaves go out of section; fruits go into the center packet */}
           <AnimatePresence>
-            {particles.map((slot) => {
+            {particles.map((slot, idx) => {
               const src = fruitPieces[slot.pieceIdx % fruitPieces.length];
               if (!src) return null;
 
               const isLeaf = slot.pieceIdx === 3;
               const renderSize = isMobile ? Math.round(slot.size * 0.54) : slot.size;
 
+              // On mobile, keep initial particles strictly around the upper package (never over details/stats/slider)
+              const mobileSpot =
+                isMobile && !slot.isSpawned
+                  ? MOBILE_PARTICLE_POSITIONS[idx % MOBILE_PARTICLE_POSITIONS.length]
+                  : null;
+              const posXPct = mobileSpot ? mobileSpot.xPct : slot.xPct;
+              const posYPct = mobileSpot
+                ? mobileSpot.yPct
+                : isMobile
+                ? Math.min(44, slot.yPct)
+                : slot.yPct;
+
               // Vector into the center package (used when clicking a fruit)
               const dxToPkg =
                 stageSize.width * 0.5 -
-                ((slot.xPct / 100) * stageSize.width + renderSize / 2);
+                ((posXPct / 100) * stageSize.width + renderSize / 2);
               const dyToPkg =
-                stageSize.height * (isMobile ? 0.36 : 0.48) -
-                ((slot.yPct / 100) * stageSize.height + renderSize / 2);
+                stageSize.height * (isMobile ? 0.3 : 0.48) -
+                ((posYPct / 100) * stageSize.height + renderSize / 2);
 
               // Outward vector out of the section (used when clicking a leaf)
-              const vx = slot.xPct - 50;
-              const vy = slot.yPct - 48;
+              const vx = posXPct - 50;
+              const vy = posYPct - (isMobile ? 30 : 48);
               const len = Math.hypot(vx, vy) || 1;
               const nx = vx / len;
               const ny = vy / len;
@@ -231,8 +262,8 @@ export default function FruitParticles({
                   key={slot.uid}
                   onClick={(e) => handleClickParticle(e, slot)}
                   style={{
-                    left: `${slot.xPct}%`,
-                    top: `${slot.yPct}%`,
+                    left: `${posXPct}%`,
+                    top: `${posYPct}%`,
                     width: renderSize,
                     height: renderSize,
                   }}

@@ -382,43 +382,68 @@ export default function FlavorShowcase({
                 </motion.div>
               </AnimatePresence>
 
-              {/* Mobile-Only Product Slider locked tightly right below Pricing & Add to Cart */}
+              {/* Mobile-Only Sliding Product Bar with Separated Arrows & Gradient Edges */}
               <div className="pointer-events-none mt-3.5 flex flex-col items-center gap-1.5 sm:hidden">
-                <div className="pointer-events-auto flex items-center gap-1 rounded-full bg-white/92 p-1 shadow-md ring-1 ring-black/5 backdrop-blur-md">
+                <div className="pointer-events-auto flex items-center gap-2">
                   <button
                     onClick={handlePrev}
                     aria-label="Previous flavour"
-                    className="flex h-8 w-8 items-center justify-center rounded-full text-[#0D4A2B] transition hover:bg-[#F2F6EC] cursor-pointer"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/95 text-[#0D4A2B] shadow-md ring-1 ring-black/5 backdrop-blur-md transition active:scale-95 cursor-pointer"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
 
-                  {flavors.map((item, idx) => {
-                    const isActive = idx === activeIndex;
-                    return (
-                      <button
-                        key={item.id}
-                        onClick={() => handlePickDot(idx)}
-                        title={item.name}
-                        className={`relative flex h-9 w-9 items-center justify-center rounded-full p-1 transition-all cursor-pointer ${
-                          isActive
-                            ? 'bg-[#0D4A2B]/10 ring-2 ring-[#0D4A2B] scale-110'
-                            : 'opacity-75 hover:opacity-100 hover:bg-[#FAF7EE]'
-                        }`}
-                      >
-                        <img
-                          src={item.fruitPieces[0]}
-                          alt={item.shortName}
-                          className="h-6 w-6 object-contain"
-                        />
-                      </button>
-                    );
-                  })}
+                  <div className="relative flex max-w-[238px] items-center overflow-hidden rounded-full bg-white/92 p-1.5 shadow-md ring-1 ring-black/5 backdrop-blur-md">
+                    {/* Left & right soft gradient fade edges */}
+                    <div
+                      className="pointer-events-none absolute inset-y-0 left-0 z-10 w-4 rounded-l-full"
+                      style={{
+                        background:
+                          'linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%)',
+                      }}
+                    />
+                    <div
+                      className="pointer-events-none absolute inset-y-0 right-0 z-10 w-4 rounded-r-full"
+                      style={{
+                        background:
+                          'linear-gradient(270deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%)',
+                      }}
+                    />
+
+                    <div className="flex items-center gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                      {flavors.map((item, idx) => {
+                        const isActive = idx === activeIndex;
+                        return (
+                          <button
+                            key={item.id}
+                            onClick={() => handlePickDot(idx)}
+                            title={item.name}
+                            className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full p-1 cursor-pointer"
+                          >
+                            {isActive && (
+                              <motion.span
+                                layoutId="mobileActiveSwatch"
+                                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                                className="absolute inset-0 rounded-full bg-[#0D4A2B]/12 ring-2 ring-[#0D4A2B]"
+                              />
+                            )}
+                            <img
+                              src={item.fruitPieces[0]}
+                              alt={item.shortName}
+                              className={`relative z-10 h-6 w-6 object-contain transition-opacity ${
+                                isActive ? 'opacity-100 scale-105' : 'opacity-70'
+                              }`}
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
 
                   <button
                     onClick={handleNext}
                     aria-label="Next flavour"
-                    className="flex h-8 w-8 items-center justify-center rounded-full text-[#0D4A2B] transition hover:bg-[#F2F6EC] cursor-pointer"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/95 text-[#0D4A2B] shadow-md ring-1 ring-black/5 backdrop-blur-md transition active:scale-95 cursor-pointer"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -505,50 +530,71 @@ export default function FlavorShowcase({
             </div>
           </div>
 
-          {/* Desktop Bottom Center Control: All-Products Swatch Selector Pill */}
+          {/* Desktop Bottom Center Control: Separated Arrows + Sliding Gradient Swatch Bar */}
           <div className="pointer-events-none relative z-20 mt-4 hidden flex-col items-center justify-center sm:flex">
-            <div className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-white/92 p-1.5 shadow-md ring-1 ring-black/5 backdrop-blur-md">
+            <div className="pointer-events-auto flex items-center gap-2.5">
               <button
                 onClick={handlePrev}
                 aria-label="Previous flavour"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[#0D4A2B] transition hover:bg-[#F2F6EC] cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#0D4A2B] shadow-md ring-1 ring-black/5 backdrop-blur-md transition hover:scale-105 hover:bg-white cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
 
-              {flavors.map((item, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => handlePickDot(idx)}
-                    title={item.name}
-                    className={`relative flex h-9 w-9 items-center justify-center rounded-full p-1 transition-all cursor-pointer ${
-                      isActive
-                        ? 'bg-[#0D4A2B]/10 ring-2 ring-[#0D4A2B] scale-110'
-                        : 'opacity-75 hover:opacity-100 hover:bg-[#FAF7EE]'
-                    }`}
-                  >
-                    <img
-                      src={item.fruitPieces[0]}
-                      alt={item.shortName}
-                      className="h-6 w-6 object-contain"
-                    />
-                  </button>
-                );
-              })}
+              <div className="relative flex items-center overflow-hidden rounded-full bg-white/92 p-1.5 shadow-md ring-1 ring-black/5 backdrop-blur-md">
+                <div
+                  className="pointer-events-none absolute inset-y-0 left-0 z-10 w-4 rounded-l-full"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%)',
+                  }}
+                />
+                <div
+                  className="pointer-events-none absolute inset-y-0 right-0 z-10 w-4 rounded-r-full"
+                  style={{
+                    background:
+                      'linear-gradient(270deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%)',
+                  }}
+                />
+
+                <div className="flex items-center gap-1.5 px-1">
+                  {flavors.map((item, idx) => {
+                    const isActive = idx === activeIndex;
+                    return (
+                      <button
+                        key={item.id}
+                        onClick={() => handlePickDot(idx)}
+                        title={item.name}
+                        className="relative flex h-9 w-9 items-center justify-center rounded-full p-1 cursor-pointer"
+                      >
+                        {isActive && (
+                          <motion.span
+                            layoutId="desktopActiveSwatch"
+                            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                            className="absolute inset-0 rounded-full bg-[#0D4A2B]/12 ring-2 ring-[#0D4A2B]"
+                          />
+                        )}
+                        <img
+                          src={item.fruitPieces[0]}
+                          alt={item.shortName}
+                          className={`relative z-10 h-6 w-6 object-contain transition-opacity ${
+                            isActive ? 'opacity-100 scale-105' : 'opacity-70 hover:opacity-100'
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
               <button
                 onClick={handleNext}
                 aria-label="Next flavour"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[#0D4A2B] transition hover:bg-[#F2F6EC] cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#0D4A2B] shadow-md ring-1 ring-black/5 backdrop-blur-md transition hover:scale-105 hover:bg-white cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
-            <span className="text-[10px] font-bold tracking-wide text-[#0D4A2B]/55 sm:hidden">
-              Swipe left or right to switch
-            </span>
           </div>
 
           {/* Subtle Full-Screen Scroll-Brake Progress Indicator */}

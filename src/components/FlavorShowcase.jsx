@@ -101,15 +101,16 @@ export default function FlavorShowcase({
 }) {
   const sectionRef = useRef(null);
   const prevActiveRef = useRef(activeIndex);
+  const touchStartRef = useRef(null);
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
   const [direction, setDirection] = useState(1);
   const [switchCount, setSwitchCount] = useState(0);
   const [pouchPulseKey, setPouchPulseKey] = useState(0);
   const [isMuted, setIsMuted] = useState(false);
-  const [restPadX, setRestPadX] = useState(24);
-  const [restRadius, setRestRadius] = useState(40);
+  const [restPadX, setRestPadX] = useState(0);
+  const [restRadius, setRestRadius] = useState(0);
 
-  // Match HeroSection's exact initial card width (max-w-[1480px] px-3 sm:px-6)
+  // Match HeroSection's width on desktop (>=640px); always edge-to-edge full-screen on mobile
   useEffect(() => {
     const updateRestMetrics = () => {
       const vw = window.innerWidth;
@@ -117,8 +118,8 @@ export default function FlavorShowcase({
         setRestPadX(Math.max(24, (vw - 1432) / 2));
         setRestRadius(40);
       } else {
-        setRestPadX(12);
-        setRestRadius(32);
+        setRestPadX(0);
+        setRestRadius(0);
       }
     };
     updateRestMetrics();
@@ -207,6 +208,25 @@ export default function FlavorShowcase({
     setMouseOffset({ x: nx, y: ny });
   };
 
+  const handleTouchStart = (e) => {
+    const t = e.touches[0];
+    if (!t) return;
+    touchStartRef.current = { x: t.clientX, y: t.clientY };
+  };
+
+  const handleTouchEnd = (e) => {
+    if (!touchStartRef.current) return;
+    const t = e.changedTouches[0];
+    if (!t) return;
+    const dx = t.clientX - touchStartRef.current.x;
+    const dy = t.clientY - touchStartRef.current.y;
+    touchStartRef.current = null;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      if (dx < 0) handleNext();
+      else handlePrev();
+    }
+  };
+
   return (
     <section
       id="flavor-showcase"
@@ -222,11 +242,13 @@ export default function FlavorShowcase({
       >
         <motion.div
           onMouseMove={handleMouseMove}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
           style={{
             borderRadius: cardRadius,
             background: flavor.theme.stageBg,
           }}
-          className="relative flex h-[100svh] sm:h-auto min-h-0 sm:min-h-screen w-full flex-col justify-between overflow-hidden px-4 py-4 shadow-[0_24px_70px_-20px_rgba(13,74,43,0.16)] transition-colors duration-700 sm:px-12 sm:py-10 lg:px-16"
+          className="relative flex h-[100dvh] min-h-[100dvh] w-full touch-pan-y flex-col justify-between overflow-hidden px-4 py-5 shadow-[0_24px_70px_-20px_rgba(13,74,43,0.16)] transition-colors duration-700 sm:h-auto sm:min-h-screen sm:px-12 sm:py-10 lg:px-16"
         >
           {/* Layer 1: Giant Background Watermark (Slow Parallax + Blur) */}
           <div
@@ -281,9 +303,9 @@ export default function FlavorShowcase({
           </div>
 
           {/* 3-Column Center Stage */}
-          <div className="pointer-events-none relative z-10 mx-auto my-auto grid w-full max-w-[1360px] grid-cols-1 items-center gap-3 py-2 sm:gap-8 sm:py-6 lg:grid-cols-12 lg:gap-8">
-            {/* Layer 4a: Left Flavour Info & CTA */}
-            <div className="order-2 overflow-hidden lg:order-1 lg:col-span-4">
+          <div className="pointer-events-none relative z-10 mx-auto my-auto flex w-full max-w-[1360px] flex-col items-center justify-center gap-3 py-1 sm:grid sm:grid-cols-1 sm:gap-8 sm:py-6 lg:grid-cols-12 lg:gap-8">
+            {/* Layer 4a: Flavour Info, Mobile Stats Strip, Pricing & CTA */}
+            <div className="order-2 w-full overflow-hidden lg:order-1 lg:col-span-4">
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.div
                   key={`left-${flavor.id}`}
@@ -294,15 +316,32 @@ export default function FlavorShowcase({
                   exit="exit"
                   className="pointer-events-auto mx-auto max-w-sm text-center lg:mx-0 lg:text-left"
                 >
-                  <h2 className="font-display text-2xl font-black tracking-tight text-[#0D4A2B] sm:text-5xl">
+                  <h2 className="font-display text-3xl leading-tight font-black tracking-tight text-[#0D4A2B] sm:text-5xl">
                     {flavor.name}
                   </h2>
-                  <p className="mt-1 text-[11px] font-semibold text-[#2E4F3B] sm:hidden">
+                  <p className="mt-1 text-xs font-semibold text-[#2E4F3B] sm:hidden">
                     {flavor.shortDesc} • {flavor.weight}
                   </p>
                   <p className="mt-3 hidden text-sm leading-relaxed font-medium text-[#2E4F3B] sm:block sm:text-base">
                     {flavor.description}
                   </p>
+
+                  {/* Compact Mobile Stat Pills directly above pricing & Add to cart (zero gap) */}
+                  <div className="mx-auto mt-3 grid max-w-[360px] grid-cols-4 gap-1.5 sm:hidden">
+                    {flavor.stats.map((stat) => (
+                      <div
+                        key={stat.label}
+                        className="rounded-[14px] bg-white/90 px-1.5 py-2 text-center shadow-[0_8px_18px_rgba(13,74,43,0.06)] ring-1 ring-white backdrop-blur-md"
+                      >
+                        <p className="font-display text-sm leading-none font-black text-[#0D4A2B]">
+                          {stat.value}
+                        </p>
+                        <p className="mt-0.5 text-[9px] leading-tight font-semibold text-[#5C7866]">
+                          {stat.label}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
 
                   <ul className="mt-5 hidden space-y-2.5 sm:block">
                     {[
@@ -325,14 +364,14 @@ export default function FlavorShowcase({
                     })}
                   </ul>
 
-                  <div className="mt-3 flex flex-wrap items-center justify-center gap-3 sm:mt-7 sm:justify-start sm:gap-4">
+                  <div className="mt-3.5 flex flex-wrap items-center justify-center gap-3 sm:mt-7 sm:justify-start sm:gap-4">
                     <span className="font-display text-2xl font-black text-[#0D4A2B] sm:text-3xl">
                       ₹{flavor.price}
                     </span>
 
                     <button
                       onClick={() => onAddToCart(flavor)}
-                      className="group inline-flex items-center gap-2 rounded-full bg-[#0D4A2B] py-2 pr-2 pl-4 text-xs font-bold text-white shadow-lg transition hover:bg-[#093820] active:scale-[0.98] sm:gap-3 sm:py-3 sm:pr-3 sm:pl-6 sm:text-sm cursor-pointer"
+                      className="group inline-flex items-center gap-2.5 rounded-full bg-[#0D4A2B] py-2.5 pr-2.5 pl-5 text-xs font-bold text-white shadow-lg transition hover:bg-[#093820] active:scale-[0.98] sm:gap-3 sm:py-3 sm:pr-3 sm:pl-6 sm:text-sm cursor-pointer"
                     >
                       Add to cart
                       <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#0D4A2B] transition-transform group-hover:translate-x-0.5 sm:h-7 sm:w-7">
@@ -344,7 +383,7 @@ export default function FlavorShowcase({
               </AnimatePresence>
             </div>
 
-            {/* Layer 3: Center Real Cutout Package (Non-clickable; reacts only when a clicked fruit enters it) */}
+            {/* Layer 3: Center Real Cutout Package (bigger on mobile) */}
             <div className="order-1 flex items-center justify-center lg:order-2 lg:col-span-4">
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.div
@@ -363,7 +402,7 @@ export default function FlavorShowcase({
                       initial={{ scale: 0.55, opacity: 0.55 }}
                       animate={{ scale: 1.45, opacity: 0 }}
                       transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                      className="pointer-events-none absolute top-1/2 left-1/2 z-0 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 bg-white/20 blur-[2px] sm:h-52 sm:w-52"
+                      className="pointer-events-none absolute top-1/2 left-1/2 z-0 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 bg-white/20 blur-[2px] sm:h-52 sm:w-52"
                     />
                   )}
 
@@ -383,15 +422,15 @@ export default function FlavorShowcase({
                       src={flavor.pouchImage}
                       alt={flavor.name}
                       draggable={false}
-                      className="relative z-10 h-[215px] w-auto object-contain drop-shadow-[0_24px_26px_rgba(13,74,43,0.22)] sm:h-[400px]"
+                      className="relative z-10 h-[275px] w-auto object-contain drop-shadow-[0_24px_26px_rgba(13,74,43,0.22)] sm:h-[400px]"
                     />
                   </motion.div>
                 </motion.div>
               </AnimatePresence>
             </div>
 
-            {/* Layer 4b: Right 2x2 White Stat Cards (4 compact across on mobile) */}
-            <div className="order-3 overflow-hidden lg:col-span-4 lg:flex lg:justify-end">
+            {/* Layer 4b: Desktop 2x2 White Stat Cards */}
+            <div className="order-3 hidden overflow-hidden sm:block lg:col-span-4 lg:flex lg:justify-end">
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.div
                   key={`stats-${flavor.id}`}
@@ -400,17 +439,17 @@ export default function FlavorShowcase({
                   initial="enter"
                   animate="center"
                   exit="exit"
-                  className="pointer-events-auto mx-auto grid w-full max-w-[360px] grid-cols-4 gap-1.5 sm:max-w-[340px] sm:grid-cols-2 sm:gap-3.5 lg:mx-0"
+                  className="pointer-events-auto mx-auto grid w-full max-w-[340px] grid-cols-2 gap-3.5 lg:mx-0"
                 >
                   {flavor.stats.map((stat) => (
                     <div
                       key={stat.label}
-                      className="rounded-[16px] bg-white/90 px-2 py-2.5 text-center shadow-[0_10px_22px_rgba(13,74,43,0.06)] ring-1 ring-white backdrop-blur-md sm:rounded-[24px] sm:px-5 sm:py-5 sm:text-left"
+                      className="rounded-[24px] bg-white/90 px-5 py-5 shadow-[0_12px_28px_rgba(13,74,43,0.06)] ring-1 ring-white backdrop-blur-md"
                     >
-                      <p className="font-display text-sm font-black text-[#0D4A2B] sm:text-3xl">
+                      <p className="font-display text-3xl font-black text-[#0D4A2B]">
                         {stat.value}
                       </p>
-                      <p className="mt-0.5 text-[9px] leading-tight font-semibold text-[#5C7866] sm:text-xs">
+                      <p className="mt-0.5 text-xs font-semibold text-[#5C7866]">
                         {stat.label}
                       </p>
                     </div>
@@ -420,15 +459,15 @@ export default function FlavorShowcase({
             </div>
           </div>
 
-          {/* Bottom Center Controls: Swatch Selector Pill + "Change flavour ->" Button */}
-          <div className="pointer-events-none relative z-20 mt-2 flex flex-wrap items-center justify-center gap-2 sm:mt-4 sm:gap-3">
-            <div className="pointer-events-auto flex items-center gap-1 rounded-full bg-white/92 p-1 shadow-md ring-1 ring-black/5 backdrop-blur-md sm:gap-1.5 sm:p-1.5">
+          {/* Bottom Center Control: All-Products Swatch Selector Pill Only (Swipe Supported) */}
+          <div className="pointer-events-none relative z-20 mt-2 flex flex-col items-center justify-center gap-1.5 sm:mt-4">
+            <div className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-white/92 p-1.5 shadow-md ring-1 ring-black/5 backdrop-blur-md">
               <button
                 onClick={handlePrev}
                 aria-label="Previous flavour"
-                className="flex h-7 w-7 items-center justify-center rounded-full text-[#0D4A2B] transition hover:bg-[#F2F6EC] sm:h-8 sm:w-8 cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-[#0D4A2B] transition hover:bg-[#F2F6EC] cursor-pointer"
               >
-                <ChevronLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                <ChevronLeft className="h-4 w-4" />
               </button>
 
               {flavors.map((item, idx) => {
@@ -438,7 +477,7 @@ export default function FlavorShowcase({
                     key={item.id}
                     onClick={() => handlePickDot(idx)}
                     title={item.name}
-                    className={`relative flex h-7 w-7 items-center justify-center rounded-full p-0.5 transition-all sm:h-9 sm:w-9 sm:p-1 cursor-pointer ${
+                    className={`relative flex h-9 w-9 items-center justify-center rounded-full p-1 transition-all cursor-pointer ${
                       isActive
                         ? 'bg-[#0D4A2B]/10 ring-2 ring-[#0D4A2B] scale-110'
                         : 'opacity-75 hover:opacity-100 hover:bg-[#FAF7EE]'
@@ -447,7 +486,7 @@ export default function FlavorShowcase({
                     <img
                       src={item.fruitPieces[0]}
                       alt={item.shortName}
-                      className="h-5 w-5 object-contain sm:h-6 sm:w-6"
+                      className="h-6 w-6 object-contain"
                     />
                   </button>
                 );
@@ -456,22 +495,14 @@ export default function FlavorShowcase({
               <button
                 onClick={handleNext}
                 aria-label="Next flavour"
-                className="flex h-7 w-7 items-center justify-center rounded-full text-[#0D4A2B] transition hover:bg-[#F2F6EC] sm:h-8 sm:w-8 cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-[#0D4A2B] transition hover:bg-[#F2F6EC] cursor-pointer"
               >
-                <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                <ChevronRight className="h-4 w-4" />
               </button>
             </div>
-
-            <button
-              onClick={handleNext}
-              style={{ backgroundColor: flavor.theme.pillAccentBg }}
-              className="pointer-events-auto group inline-flex items-center gap-2 rounded-full py-1.5 pr-1.5 pl-4 text-xs font-extrabold text-[#0D4A2B] shadow-md transition hover:brightness-105 active:scale-[0.98] sm:gap-3 sm:py-2.5 sm:pr-2.5 sm:pl-5 sm:text-sm cursor-pointer"
-            >
-              Change flavour
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0D4A2B] text-white transition-transform group-hover:translate-x-0.5 sm:h-8 sm:w-8">
-                <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-              </span>
-            </button>
+            <span className="text-[10px] font-bold tracking-wide text-[#0D4A2B]/55 sm:hidden">
+              Swipe left or right to switch
+            </span>
           </div>
 
           {/* Subtle Full-Screen Scroll-Brake Progress Indicator */}
